@@ -86,6 +86,7 @@ explanations belong in docs/specification.md, never in the code.
 | Code style fix | `vendor/bin/php-cs-fixer fix` |
 | Dev server (browser testing) | `bin/dev-server` → http://localhost:8080 (admin / password); override port with `DISABLE_COMMENTS_DEV_PORT` |
 | Reset dev site to fresh state | `bin/dev-reset` (also bootstraps first-time setup; seeds a post with a comment, a pingback and an order note) |
+| Lock workflow actions | `gh actions-lock` after adding a workflow or changing any `uses:` — commit `.github/workflows/actions.lock` with it; CI (`verify-lockfile.yml`) fails on a stale lockfile |
 
 Ports are offset from tidy-admin's (3308/3309) so both plugins' databases can
 run side by side.
